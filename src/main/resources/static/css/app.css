@@ -1,0 +1,264 @@
+body {
+    background: #f6f7fb;
+}
+
+[data-bs-theme="dark"] body {
+    background: #0b1120;
+}
+
+.app-card {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+}
+
+.hero {
+    background: linear-gradient(135deg, #111827, #334155);
+    color: white;
+    border-radius: 24px;
+    padding: 56px 36px;
+}
+
+.track-cover {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e5e7eb;
+}
+
+.source-badge {
+    font-size: 0.75rem;
+    letter-spacing: .03em;
+}
+
+.small-muted {
+    color: #64748b;
+    font-size: .9rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.deleted-row {
+    opacity: .8;
+}
+
+.player-status {
+    color: #0f766e;
+    min-height: 1.1rem;
+}
+
+.has-app-player {
+    padding-bottom: 132px;
+}
+
+.app-player-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    background: #0f172a;
+    color: #f8fafc;
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 -12px 30px rgba(15, 23, 42, 0.28);
+}
+
+.app-player-inner {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.1fr) minmax(320px, 1.5fr) minmax(180px, .7fr);
+    gap: 18px;
+    align-items: center;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 20px;
+}
+
+.app-player-left,
+.app-player-right,
+.app-player-buttons,
+.app-player-progress-row {
+    display: flex;
+    align-items: center;
+}
+
+.app-player-left {
+    gap: 12px;
+    min-width: 0;
+}
+
+.app-player-cover {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #334155;
+    flex: 0 0 auto;
+}
+
+.app-player-meta {
+    min-width: 0;
+}
+
+.app-player-title {
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 360px;
+}
+
+.app-player-artist {
+    color: #cbd5e1;
+    font-size: .9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 360px;
+}
+
+.app-player-source {
+    margin-top: 4px;
+}
+
+.app-player-center {
+    min-width: 0;
+}
+
+.app-player-buttons {
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.app-player-main-button {
+    width: 42px;
+    height: 34px;
+    font-weight: 700;
+}
+
+.app-player-progress-row {
+    gap: 10px;
+}
+
+.app-player-progress {
+    min-width: 160px;
+}
+
+.app-player-time {
+    width: 44px;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: .82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-player-status-text {
+    min-height: 1rem;
+    text-align: center;
+    color: #94a3b8;
+    font-size: .78rem;
+    margin-top: 2px;
+}
+
+.app-player-right {
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.app-player-volume-label {
+    color: #cbd5e1;
+    font-size: .82rem;
+}
+
+.app-player-volume {
+    width: 110px;
+}
+
+.youtube-player-shell {
+    width: 120px;
+    height: 68px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #020617;
+    flex: 0 0 auto;
+}
+
+.youtube-player-shell iframe {
+    width: 120px;
+    height: 68px;
+    border: 0;
+}
+
+@media (max-width: 900px) {
+    .has-app-player {
+        padding-bottom: 220px;
+    }
+
+    .app-player-inner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .app-player-title,
+    .app-player-artist {
+        max-width: 72vw;
+    }
+
+    .app-player-right {
+        justify-content: center;
+    }
+
+    .app-player-volume {
+        width: 180px;
+    }
+}
+
+.playlist-cover-card {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #e5e7eb;
+}
+
+.playlist-cover-link {
+    display: block;
+    text-decoration: none;
+}
+
+.playlist-cover-large {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    background: #e5e7eb;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.18);
+}
+
+.playlist-cover-preview {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #e5e7eb;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+.playlist-detail-heading {
+    min-width: 220px;
+    max-width: 720px;
+}
+
+.playlist-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.playlist-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(20, 30, 60, 0.12);
+}

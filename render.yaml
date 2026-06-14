@@ -1,0 +1,46 @@
+# Render Blueprint - https://render.com
+# Deploy: push this repo to GitHub, then in Render: New > Blueprint, pick the repo.
+# Fill in the env vars marked "sync: false" in the Render dashboard afterwards.
+services:
+  - type: web
+    name: general-music-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres,prod
+      # Cap the JVM heap so it fits Render's 512 MB free instance.
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75.0
+      - key: APP_DEMO_DATA_ENABLED
+        value: "false"
+
+      # --- Supabase database (paste these from Supabase) ---
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+
+      # --- OAuth + region (paste your own values) ---
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
+      - key: SPOTIFY_REDIRECT_URI
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: YOUTUBE_REGION_CODE
+        value: LV
+
+      # Optional: encrypt stored OAuth tokens. Generate with: openssl rand -base64 32
+      - key: APP_TOKEN_ENCRYPTION_KEY
+        sync: false

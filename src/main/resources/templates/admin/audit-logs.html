@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.auditLogs})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1 th:text="#{admin.auditLogs}">Audit logs</h1>
+    <div class="card app-card"><div class="card-body">
+        <div th:if="${#lists.isEmpty(logs)}" class="alert alert-info" th:text="#{admin.noLogs}">No logs yet.</div>
+        <table class="table align-middle" th:if="${!#lists.isEmpty(logs)}">
+            <thead><tr><th th:text="#{admin.col.time}">Time</th><th th:text="#{admin.col.user}">User</th><th th:text="#{admin.col.action}">Action</th><th th:text="#{admin.col.details}">Details</th></tr></thead>
+            <tbody>
+            <tr th:each="log : ${logs}">
+                <td th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}">time</td>
+                <td th:text="${log.user != null ? log.user.username : 'system'}">user</td>
+                <td><span class="badge text-bg-dark" th:text="${log.action}">ACTION</span></td>
+                <td th:text="${log.details}">details</td>
+            </tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

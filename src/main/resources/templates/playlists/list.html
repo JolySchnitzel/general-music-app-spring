@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.playlists})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 th:text="#{playlists.title}">My playlists</h1>
+        <a th:href="@{/playlists/new}" class="btn btn-primary" th:text="#{playlists.create}">Create playlist</a>
+    </div>
+    <div th:if="${#lists.isEmpty(playlists)}" class="alert alert-info" th:text="#{playlists.empty}">You have no playlists yet.</div>
+    <div class="row g-4" th:if="${!#lists.isEmpty(playlists)}">
+        <div class="col-md-6 col-lg-4" th:each="playlist : ${playlists}">
+            <div class="card app-card playlist-card h-100 overflow-hidden">
+                <a th:href="@{/playlists/{id}(id=${playlist.id})}" class="playlist-cover-link">
+                    <img th:if="${playlist.coverImagePath != null}"
+                         th:src="${playlist.coverImagePath}"
+                         class="playlist-cover-card"
+                         alt="Playlist cover">
+                    <img th:if="${playlist.coverImagePath == null}"
+                         th:src="@{/images/playlist-placeholder.svg}"
+                         class="playlist-cover-card"
+                         alt="Default playlist cover">
+                </a>
+                <div class="card-body">
+                    <h2 class="h5" th:text="${playlist.name}">Playlist</h2>
+                    <p class="small-muted" th:text="${playlist.description}">Description</p>
+                    <span class="badge text-bg-secondary" th:text="#{common.tracks(${#lists.size(playlist.playlistTracks)})}">0 tracks</span>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3 px-3">
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/playlists/{id}(id=${playlist.id})}" th:text="#{button.open}">Open</a>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/playlists/{id}/edit(id=${playlist.id})}" th:text="#{button.edit}">Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.search})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <div class="card app-card mb-4">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-3" th:text="#{search.title}">Search music</h1>
+            <form th:action="@{/search}" method="get" class="row g-2">
+                <div class="col-md-7">
+                    <input class="form-control form-control-lg" name="q" th:value="${q}" th:placeholder="#{search.placeholder}">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select form-select-lg" name="source">
+                        <option value="" th:text="#{search.allSources}">All sources</option>
+                        <option th:each="s : ${sources}" th:value="${s}" th:selected="${source == s}" th:text="${s}">Source</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary btn-lg" type="submit" th:text="#{button.search}">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${#strings.isEmpty(q)}" class="alert alert-info" th:text="#{search.hint}">Enter a title or artist to search music providers.</div>
+    <div th:if="${!#strings.isEmpty(q) and #lists.isEmpty(results)}" class="alert alert-warning" th:text="#{search.noResults}">No results found.</div>
+    <div th:if="${!#lists.isEmpty(results) and #lists.isEmpty(playlists)}" class="alert alert-warning" th:text="#{search.createPlaylistFirst}">Create a playlist first before adding tracks.</div>
+
+    <div class="card app-card" th:if="${!#lists.isEmpty(results)}">
+        <div class="card-body">
+            <h2 class="h4 mb-3" th:text="#{search.results}">Results</h2>
+            <div class="list-group">
+                <div class="list-group-item" th:each="track : ${results}" data-track-row>
+                    <div class="d-flex gap-3 align-items-center flex-wrap flex-md-nowrap">
+                        <img th:src="${track.albumImageUrl}" alt="Album" class="track-cover">
+                        <div class="flex-grow-1">
+                            <h3 class="h5 mb-1" th:text="${track.title}">Track title</h3>
+                            <div class="small-muted" th:text="${track.artist}">Artist</div>
+                            <span class="badge text-bg-dark source-badge" th:text="${track.sourcePlatform}">SOURCE</span>
+                            <div class="player-status small mt-2" data-player-status></div>
+                        </div>
+                        <div class="d-flex flex-column flex-md-row gap-2 align-items-stretch align-items-md-center">
+                            <button class="btn btn-primary btn-sm"
+                                    type="button"
+                                    data-play-in-app
+                                    th:attr="data-source=${track.sourcePlatform},data-external-id=${track.externalTrackId}"
+                                    th:text="#{player.playInApp}">
+                                Play in app
+                            </button>
+                            <a class="btn btn-outline-secondary btn-sm" th:href="${track.externalUrl}" target="_blank" rel="noopener noreferrer" th:text="#{player.openOriginal}">Open original</a>
+                            <form th:if="${!#lists.isEmpty(playlists)}" th:action="@{/search/add}" method="post" class="d-flex gap-2">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <input type="hidden" name="returnQuery" th:value="${q}">
+                                <input type="hidden" name="returnSource" th:value="${source}">
+                                <input type="hidden" name="title" th:value="${track.title}">
+                                <input type="hidden" name="artist" th:value="${track.artist}">
+                                <input type="hidden" name="sourcePlatform" th:value="${track.sourcePlatform}">
+                                <input type="hidden" name="externalTrackId" th:value="${track.externalTrackId}">
+                                <input type="hidden" name="albumImageUrl" th:value="${track.albumImageUrl}">
+                                <select name="playlistId" class="form-select form-select-sm" required>
+                                    <option value="" th:text="#{search.choosePlaylist}">Playlist</option>
+                                    <option th:each="playlist : ${playlists}" th:value="${playlist.id}" th:text="${playlist.name}">Playlist</option>
+                                </select>
+                                <button class="btn btn-success btn-sm" type="submit" th:text="#{button.add}">Add</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script th:src="@{/js/player.js}"></script>
+</body>
+</html>

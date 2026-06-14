@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.profile})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container" style="max-width: 780px;">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <div class="card app-card mb-4">
+        <div class="card-body p-4">
+            <h1 class="h3" th:text="#{profile.title}">Profile</h1>
+            <p class="mb-1"><strong th:text="#{profile.username}">Username:</strong> <span th:text="${user.username}">user</span></p>
+            <p class="mb-1"><strong th:text="#{profile.email}">Email:</strong> <span th:text="${user.email}">email</span></p>
+            <p class="mb-0"><strong th:text="#{profile.role}">Role:</strong> <span th:text="${user.role.name}">role</span></p>
+        </div>
+    </div>
+
+    <div class="card app-card">
+        <div class="card-body p-4">
+            <h2 class="h4 mb-3" th:text="#{profile.preferences}">Preferences</h2>
+            <form th:action="@{/profile/preferences}" method="post" th:object="${preferenceFormDto}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="mb-3">
+                    <label class="form-label" th:text="#{profile.language}">Language</label>
+                    <select th:field="*{language}" class="form-select">
+                        <option value="en">English</option>
+                        <option value="lv">Latviešu</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" th:text="#{profile.theme}">Theme</label>
+                    <select th:field="*{theme}" class="form-select">
+                        <option value="light" th:text="#{profile.theme.light}">Light</option>
+                        <option value="dark" th:text="#{profile.theme.dark}">Dark</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" th:text="#{profile.defaultSource}">Default source</label>
+                    <select th:field="*{defaultSource}" class="form-select">
+                        <option value="" th:text="#{profile.defaultSource.both}">Both / All sources</option>
+                        <option th:each="s : ${sources}" th:value="${s}" th:text="${s}">Source</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" type="submit" th:text="#{profile.save}">Save preferences</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

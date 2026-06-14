@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.users})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1 th:text="#{admin.users}">Users</h1>
+    <div class="card app-card"><div class="card-body">
+        <table class="table align-middle">
+            <thead><tr><th th:text="#{admin.col.id}">ID</th><th th:text="#{admin.col.username}">Username</th><th th:text="#{admin.col.email}">Email</th><th th:text="#{admin.col.role}">Role</th><th th:text="#{admin.col.created}">Created</th><th th:text="#{admin.col.enabled}">Enabled</th></tr></thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.username}">username</td>
+                <td th:text="${user.email}">email</td>
+                <td th:text="${user.role.name}">role</td>
+                <td th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm')}">date</td>
+                <td th:text="${user.enabled}">true</td>
+            </tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

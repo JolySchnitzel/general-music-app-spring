@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+.env
+*.log
+
+# User-uploaded playlist cover images
+uploads/

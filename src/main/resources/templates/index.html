@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head(#{page.home})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <section class="hero mb-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold" th:text="#{home.hero.title}">Search music from several services in one place.</h1>
+                <p class="lead mt-3" th:text="#{home.hero.subtitle}">Create application-native playlists, add tracks from different source platforms, and open songs on their original services.</p>
+                <div class="mt-4">
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/register}" class="btn btn-light btn-lg me-2" th:text="#{home.cta.register}">Create account</a>
+                    <a sec:authorize="isAuthenticated()" th:href="@{/search}" class="btn btn-light btn-lg me-2" th:text="#{home.cta.search}">Search tracks</a>
+                    <a th:href="@{/playlists}" sec:authorize="isAuthenticated()" class="btn btn-outline-light btn-lg" th:text="#{home.cta.playlists}">My playlists</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card app-card h-100"><div class="card-body"><h3 th:text="#{home.feature1.title}">Music search</h3><p th:text="#{home.feature1.body}">Search Spotify and YouTube through one MVC interface after linking your accounts.</p></div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card app-card h-100"><div class="card-body"><h3 th:text="#{home.feature2.title}">Playlists</h3><p th:text="#{home.feature2.body}">Save tracks from different sources into the same application playlist.</p></div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card app-card h-100"><div class="card-body"><h3 th:text="#{home.feature3.title}">Admin &amp; audit</h3><p th:text="#{home.feature3.body}">Admins can inspect users, view important user actions, and restore soft-deleted playlists.</p></div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

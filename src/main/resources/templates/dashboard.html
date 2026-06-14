@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.dashboard})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 th:text="#{dashboard.title}">Dashboard</h1>
+            <p class="text-muted mb-0" th:text="#{dashboard.welcome(${user.username})}">Welcome, user.</p>
+        </div>
+        <a th:href="@{/search}" class="btn btn-primary" th:text="#{dashboard.searchMusic}">Search music</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card app-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h4 mb-0" th:text="#{dashboard.yourPlaylists}">Your playlists</h2>
+                        <a th:href="@{/playlists/new}" class="btn btn-sm btn-outline-primary" th:text="#{dashboard.newPlaylist}">New playlist</a>
+                    </div>
+                    <div th:if="${#lists.isEmpty(playlists)}" class="text-muted" th:text="#{dashboard.noPlaylists}">No playlists yet.</div>
+                    <div class="list-group" th:if="${!#lists.isEmpty(playlists)}">
+                        <a class="list-group-item list-group-item-action" th:each="playlist : ${playlists}" th:href="@{/playlists/{id}(id=${playlist.id})}">
+                            <strong th:text="${playlist.name}">Playlist</strong>
+                            <span class="badge text-bg-secondary ms-2" th:text="#{common.tracks(${#lists.size(playlist.playlistTracks)})}">0 tracks</span>
+                            <div class="small-muted" th:text="${playlist.description}">Description</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card app-card"><div class="card-body"><h2 class="h4" th:text="#{dashboard.quickActions}">Quick actions</h2><div class="d-grid gap-2"><a th:href="@{/search}" class="btn btn-outline-dark" th:text="#{dashboard.qa.search}">Search tracks</a><a th:href="@{/accounts}" class="btn btn-outline-dark" th:text="#{dashboard.qa.accounts}">Manage linked accounts</a><a th:href="@{/profile}" class="btn btn-outline-dark" th:text="#{dashboard.qa.profile}">Profile preferences</a></div></div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

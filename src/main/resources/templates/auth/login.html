@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.login})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container" style="max-width: 520px;">
+    <div th:replace="~{fragments/messages :: messages}"></div>
+    <div th:if="${param.error}" class="alert alert-danger" th:text="#{login.error}">Invalid username or password.</div>
+    <div th:if="${param.logout}" class="alert alert-info" th:text="#{login.loggedout}">You have been logged out.</div>
+    <div class="card app-card">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-4" th:text="#{login.title}">Login</h1>
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="mb-3">
+                    <label for="username" class="form-label" th:text="#{field.username}">Username</label>
+                    <input id="username" name="username" class="form-control" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label" th:text="#{field.password}">Password</label>
+                    <input id="password" type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" th:text="#{login.submit}">Login</button>
+            </form>
+            <p class="mt-3 mb-0"><span th:text="#{login.noaccount}">No account?</span> <a th:href="@{/register}" th:text="#{nav.register}">Register</a></p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

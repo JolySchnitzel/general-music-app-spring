@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{page.admin})}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1 th:text="#{admin.title}">Admin panel</h1>
+    <div class="row g-4 mt-2">
+        <div class="col-md-4"><div class="card app-card"><div class="card-body"><h2 class="h4" th:text="#{admin.users}">Users</h2><p th:text="#{admin.usersDesc}">View registered users.</p><a th:href="@{/admin/users}" class="btn btn-outline-primary" th:text="#{button.open}">Open</a></div></div></div>
+        <div class="col-md-4"><div class="card app-card"><div class="card-body"><h2 class="h4" th:text="#{admin.auditLogs}">Audit logs</h2><p th:text="#{admin.auditLogsDesc}">Inspect important user actions.</p><a th:href="@{/admin/audit-logs}" class="btn btn-outline-primary" th:text="#{button.open}">Open</a></div></div></div>
+        <div class="col-md-4"><div class="card app-card"><div class="card-body"><h2 class="h4" th:text="#{admin.deletedPlaylists}">Deleted playlists</h2><p th:text="#{admin.deletedPlaylistsDesc}">Restore soft-deleted records.</p><a th:href="@{/admin/deleted-playlists}" class="btn btn-outline-primary" th:text="#{button.open}">Open</a></div></div></div>
+    </div>
+</main>
+</body>
+</html>
